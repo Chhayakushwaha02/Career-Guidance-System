@@ -1,0 +1,40 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>🤖 AI Career Assistant</h2>
+
+<div style="
+width:700px;
+height:500px;
+margin:auto;
+border-radius:12px;
+overflow:hidden;
+box-shadow:0 8px 20px rgba(0,0,0,0.2);
+background:white;
+">
+
+<iframe
+src="https://www.chatbase.co/chatbot-iframe/tUyQQ1fnGZB5dapRagXR5"
+width="100%"
+height="100%"
+frameborder="0">
+</iframe>
+
+</div>
+
+<br>
+
+<button onclick="goReport()">📄 Generate Career Guidance Report</button>
+
+<br><br>
+<a href="/dashboard"><button>Back</button></a>
+<a href="/logout"><button>Logout</button></a>
+
+<script>
+function goReport(){
+    alert("📋 Copy chatbot response and press CTRL + C then paste in next page.");
+    window.location.href = "/report";
+}
+</script>
+
+{% endblock %}

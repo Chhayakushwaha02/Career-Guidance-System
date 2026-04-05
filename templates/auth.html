@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Smart Career Guidance</title>
+
+<style>
+body{
+    margin:0;
+    font-family:Poppins;
+    background: url('https://images.unsplash.com/photo-1521737604893-d14cc237f11d') no-repeat center;
+    background-size: cover;
+}
+
+/* overlay */
+.overlay{
+    height:100vh;
+    background:rgba(255,255,255,0.88);
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+/* card */
+.card{
+    width:360px;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    box-shadow:0 10px 25px rgba(0,0,0,0.1);
+    text-align:center;
+}
+
+/* inputs */
+input, select{
+    width:100%;
+    padding:10px;
+    margin:8px 0;
+    border-radius:8px;
+    border:1px solid #ddd;
+}
+
+/* button */
+button{
+    width:100%;
+    padding:10px;
+    background:#b8b8ff;
+    border:none;
+    border-radius:8px;
+    color:white;
+    cursor:pointer;
+}
+button:hover{
+    background:#9fa8da;
+}
+
+/* links */
+.link{
+    margin-top:10px;
+    color:#6d6875;
+    cursor:pointer;
+}
+
+/* hide sections */
+.section{
+    display:none;
+}
+
+/* message */
+.message{
+    margin-bottom:10px;
+    font-weight:bold;
+}
+</style>
+
+<script>
+function showSection(id){
+    let sections = document.getElementsByClassName("section");
+    for(let i=0;i<sections.length;i++){
+        sections[i].style.display="none";
+    }
+    document.getElementById(id).style.display="block";
+}
+
+window.onload = function(){
+
+    // ✅ ALWAYS START WITH LOGIN
+    showSection("login");
+
+    const params = new URLSearchParams(window.location.search);
+
+    // ✅ SUCCESS MESSAGE
+    if(params.get("success")){
+        document.getElementById("msg").innerText = params.get("success");
+        document.getElementById("msg").style.color="green";
+
+        setTimeout(()=>{
+            showSection("login");
+        },2000);
+    }
+
+    // ✅ ERROR MESSAGE
+    if(params.get("error")){
+        document.getElementById("msg").innerText = params.get("error");
+        document.getElementById("msg").style.color="red";
+    }
+
+    // ✅ SHOW RESET ONLY WHEN step=reset EXISTS
+    if(window.location.search.includes("step=reset")){
+        showSection("reset");
+
+        let email = params.get("email");
+        if(email){
+            document.getElementById("emailField").value = email;
+        }
+    }
+
+    // ✅ CLEAR URL (PREVENT RESET LOOP)
+    setTimeout(()=>{
+        window.history.replaceState({}, document.title, "/auth");
+    }, 10);
+}
+</script>
+
+</head>
+
+<body>
+
+<div class="overlay">
+
+<div class="card">
+
+<h2>Discover Your Career 🌿</h2>
+
+<p id="msg" class="message"></p>
+
+<!-- LOGIN -->
+<div id="login" class="section">
+<h3>Login</h3>
+
+<form action="/login" method="POST">
+<input type="email" name="email" placeholder="Email" required>
+<input type="password" name="password" placeholder="Password" required>
+<button>Login</button>
+</form>
+
+<p class="link" onclick="showSection('verify')">Forgot Password?</p>
+<p class="link" onclick="showSection('register')">
+Don’t have an account? Register
+</p>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="section">
+<h3>Register</h3>
+
+<form action="/signup" method="POST">
+<input type="text" name="name" placeholder="Full Name" required>
+<input type="email" name="email" placeholder="Email" required>
+<input type="text" name="phone" placeholder="Phone Number" required>
+<input type="number" name="age" placeholder="Age" required>
+
+<select name="gender" required>
+<option disabled selected>Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="password" name="password" placeholder="Password" required>
+
+<button>Register</button>
+</form>
+
+<p class="link" onclick="showSection('login')">
+Already have an account? Login
+</p>
+</div>
+
+<!-- VERIFY EMAIL -->
+<div id="verify" class="section">
+<h3>Verify Email</h3>
+
+<form action="/verify_email" method="POST">
+<input type="email" name="email" placeholder="Enter your email" required>
+<button type="submit">Verify Email</button>
+</form>
+
+<p class="link" onclick="showSection('login')">Back to Login</p>
+</div>
+
+<!-- RESET PASSWORD -->
+<div id="reset" class="section">
+<h3>Reset Password</h3>
+
+<form action="/reset_password" method="POST">
+<input type="hidden" name="email" id="emailField">
+
+<input type="password" name="new_password" placeholder="New Password" required>
+<input type="password" name="confirm_password" placeholder="Confirm Password" required>
+
+<button>Save Password</button>
+</form>
+</div>
+
+</div>
+</div>
+
+</body>
+</html>

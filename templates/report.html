@@ -1,0 +1,22 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2>📄 Career Guidance Report</h2>
+
+<p>👉 Paste chatbot response below:</p>
+
+<form action="/download_pdf" method="POST">
+
+<textarea name="report" placeholder="Paste AI response here..." 
+style="width:80%; height:300px; border-radius:10px; padding:10px;"></textarea>
+
+<br><br>
+
+<button type="submit">Download PDF</button>
+
+</form>
+
+<br>
+<a href="/dashboard"><button>Back</button></a>
+
+{% endblock %}

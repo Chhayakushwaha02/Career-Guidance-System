@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>Welcome {{name}} 👋</h1>
+
+<div class="card">
+
+<h3>📄 Upload Resume</h3>
+
+{% if msg %}
+<p style="color:green; font-weight:bold;">{{ msg }}</p>
+{% endif %}
+
+<form action="/upload" method="POST" enctype="multipart/form-data">
+<input type="file" name="resume" required>
+<br><br>
+<button type="submit">Upload Resume</button>
+</form>
+
+<br>
+
+<button onclick="copyAndRedirect()">Get Career Guidance from Chatbot🤖</button>
+
+</div>
+
+<br>
+<a href="/logout"><button>Logout</button></a>
+
+<script>
+function copyAndRedirect(){
+
+    let resume = `{{resume_text | safe}}`;
+
+    if(!resume || resume.trim() === ""){
+        alert("⚠ Please upload resume first!");
+        return;
+    }
+
+    let prompt = resume + `
+
+This is my resume. Analyze it and provide detailed career guidance.
+
+Include:
+- Skills detected
+- Suggested career paths
+- Skills to improve
+- Important tips for growth
+- Overall feedback on resume
+- Best career direction based on CV
+- Section-by-section improvement suggestions
+- Missing or important sections to add
+- Recommended resume structure
+- Improved professional summary for resume
+- Best job roles I can apply for right now
+
+Be clear, structured, and professional.
+`;
+
+    navigator.clipboard.writeText(prompt);
+
+    alert("✅ Resume/CV copied!\nPress CTRL + V to get the Career Guidance from chatbot.");
+
+    window.location.href = "/chatbot";
+}
+</script>
+
+{% endblock %}

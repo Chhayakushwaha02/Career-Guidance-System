@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h1>{{name}}'s Career Report 🚀</h1>
+
+<div class="card">
+<h3>🧠 Skills Detected</h3>
+<p>{{ skills }}</p>
+</div>
+
+<div class="card">
+<h3>🎯 Suggested Career</h3>
+<p>{{ career }}</p>
+</div>
+
+<div class="card">
+<h3>📉 Skills to Improve</h3>
+<p>{{ missing }}</p>
+</div>
+
+<div class="card">
+<h3>💡 Improvement Tips</h3>
+<ul>
+{% for t in tips %}
+<li>{{ t }}</li>
+{% endfor %}
+</ul>
+</div>
+
+<!-- 🔥 SEND TO AI CHATBOT -->
+<form action="/chatbot" method="POST">
+<textarea name="prompt">
+Skills: {{skills}}
+Career: {{career}}
+
+Give career roadmap and improvement suggestions.
+</textarea>
+<br><br>
+<button type="submit">Ask AI Chatbot 🤖</button>
+</form>
+
+<br>
+<a href="/dashboard"><button>Back</button></a>
+<a href="/logout"><button>Logout</button></a>
+
+{% endblock %}
